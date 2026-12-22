@@ -13,3 +13,6 @@ vis-*.png
 # 系统/编辑器杂项
 .DS_Store
 Thumbs.db
+
+# 本地教程文件（只留在本地，不提交）
+PUBLISH_TO_GITHUB.md
