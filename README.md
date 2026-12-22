@@ -1,6 +1,6 @@
 <div align="center">
 
-# murmur · 低声
+# murmur · 连绵轻响
 
 **极简隐形音乐播放器** —— 上班摸鱼听歌，不留痕迹
 
