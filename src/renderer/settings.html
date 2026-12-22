@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>murmur</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <main>
+    <button class="x" id="close" type="button">✕</button>
+    <div class="rows">
+      <div class="row">
+        <span class="label">播放 / 暂停</span>
+        <button class="key" id="key-toggle" type="button">F7</button>
+      </div>
+      <div class="row">
+        <span class="label">重新置顶</span>
+        <button class="key" id="key-topmost" type="button">F8</button>
+      </div>
+      <div class="row">
+        <span class="label">循环 / 单曲</span>
+        <button class="key" id="key-loop" type="button">F9</button>
+      </div>
+      <div class="row">
+        <span class="label">默认音量</span>
+        <span class="slider-wrap">
+          <input id="volume" type="range" min="0" max="100" step="1" value="35" />
+          <span id="volume-value" class="value">35%</span>
+        </span>
+      </div>
+    </div>
+
+    <p class="msg" id="msg"></p>
+
+    <footer>
+      <button class="ghost" id="reset" type="button">恢复默认</button>
+      <button class="save" id="save" type="button">保存</button>
+    </footer>
+  </main>
+  <script src="settings.js"></script>
+</body>
+</html>

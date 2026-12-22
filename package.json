@@ -1,0 +1,32 @@
+{
+  "name": "murmur",
+  "version": "0.1.0",
+  "description": "极简隐形音乐播放器：无任务栏、无托盘、透明小圆环",
+  "main": "src/main.js",
+  "author": "McQueen979",
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://github.com/McQueen979/murmur#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/McQueen979/murmur.git"
+  },
+  "bugs": {
+    "url": "https://github.com/McQueen979/murmur/issues"
+  },
+  "keywords": [
+    "electron",
+    "music-player",
+    "windows",
+    "transparent",
+    "hotkey",
+    "minimal"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "selftest": "electron . --selftest"
+  },
+  "devDependencies": {
+    "electron": "^45.2.3"
+  }
+}

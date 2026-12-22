@@ -1,0 +1,57 @@
+:root {
+  --dot-size: 13px;
+  --ring-width: 1.5px;
+  --ring-color: #ffffff;
+  --opacity-playing: 1;
+  --opacity-paused: 0.35;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 空心圆：白色细描边，中间完全透明 */
+#dot {
+  width: var(--dot-size);
+  height: var(--dot-size);
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: var(--ring-width) solid var(--ring-color);
+  background: transparent;
+  opacity: var(--opacity-paused);
+  /* 极淡的暗色描边阴影，只为在浅色背景上还能看到一圈轮廓 */
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.55));
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: scale(1);
+  -webkit-app-region: no-drag;
+}
+
+body.playing #dot {
+  opacity: var(--opacity-playing);
+}
+
+body.dragging #dot {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+/* 切换循环方式 / 无歌可播时的一次性提示：放大一下，不常驻任何图标 */
+body.flash #dot {
+  opacity: 1;
+  transform: scale(1.35);
+}
