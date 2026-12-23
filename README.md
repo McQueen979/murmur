@@ -6,18 +6,13 @@
 
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4?style=flat-square)](#)
 [![Version](https://img.shields.io/badge/version-0.1.0-success?style=flat-square)](https://github.com/McQueen979/murmur/releases)
-
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES2023-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](#)
-[![Electron](https://img.shields.io/badge/Electron-45-47848F?style=flat-square&logo=electron&logoColor=white)](https://www.electronjs.org/)
-[![GUI](https://img.shields.io/badge/GUI-HTML%20%2F%20CSS-E34F26?style=flat-square&logo=html5&logoColor=white)](#)
-
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 **简体中文** | [English](README.en.md)
 
 </div>
 
-> **murmur** /ˈmɜːrmər/ · *n.* 持续、轻柔、模糊的低声；像溪流、晚风、隐约的乐曲。
+> **murmur** /ˈmɜːrmər/ · _n._ 持续、轻柔、模糊的低声；像溪流、晚风、隐约的乐曲。
 
 <div align="center">
   <img src="docs/screenshots/hero.png" alt="murmur 主界面：屏幕角落的 13px 白色空心圆" width="880" />
@@ -107,23 +102,25 @@ murmur 是一个面向 Windows 的极简隐形音乐播放器：上班时戴着�
 
 <table>
   <tr>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/screenshots/preview-playing.png" alt="播放中的圆环" width="220" /><br />
+    <td align="center" valign="top" width="50%">
+      <img src="docs/screenshots/preview-playing.png" alt="播放中的圆环" width="420" /><br />
       <b>播放中</b><br />
       <sub>白色空心圆完全显现</sub>
     </td>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/screenshots/preview-paused.png" alt="暂停时的圆环" width="220" /><br />
+    <td align="center" valign="top" width="50%">
+      <img src="docs/screenshots/preview-paused.png" alt="暂停时的圆环" width="420" /><br />
       <b>暂停</b><br />
       <sub>描边约 35% 不透明度</sub>
     </td>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/screenshots/preview-menu.png" alt="右键透明小菜单" width="220" /><br />
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <img src="docs/screenshots/preview-menu.png" alt="右键透明小菜单" width="420" /><br />
       <b>右键菜单</b><br />
       <sub>设置 / 上一首 / 下一首 / 关闭</sub>
     </td>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/screenshots/preview-settings.png" alt="透明设置窗口" width="220" /><br />
+    <td align="center" valign="top" width="50%">
+      <img src="docs/screenshots/preview-settings.png" alt="透明设置窗口" width="420" /><br />
       <b>设置窗口</b><br />
       <sub>热键录制与默认音量</sub>
     </td>
@@ -189,30 +186,30 @@ flowchart TB
   IPC -->|配置保存| CONFIG
 ```
 
-| 模块 | 文件 | 职责 |
-| --- | --- | --- |
-| 主进程 | [`src/main.js`](src/main.js) | 单实例与命令行参数解析、创建圆环 / 菜单 / 设置窗口、全局热键、歌单扫描与排序、配置读写、IPC 路由、锁屏自愈与看门狗 |
-| 圆环 preload | [`src/preload.js`](src/preload.js) | 通过 `contextBridge` 暴露白名单 IPC：只允许 `cmd` / `config` / `playlist` 入、`state` / 拖拽 / 菜单 / 诊断出 |
-| 设置 preload | [`src/preload-settings.js`](src/preload-settings.js) | 暴露 `get` / `save` / `close` 三个设置接口 |
-| 菜单 preload | [`src/preload-menu.js`](src/preload-menu.js) | 暴露菜单动作与关闭接口 |
-| 圆环界面 | [`src/renderer/index.html`](src/renderer/index.html)、[`dot.js`](src/renderer/dot.js)、[`dot.css`](src/renderer/dot.css) | 渲染 13px 空心圆，持有 `HTMLAudioElement`，处理播放 / 暂停 / 切歌 / 错误跳过 / 点击与拖动 |
-| 设置界面 | [`src/renderer/settings.html`](src/renderer/settings.html)、[`settings.js`](src/renderer/settings.js)、[`settings.css`](src/renderer/settings.css) | 快捷键录制与风险拦截、音量滑块、恢复默认、保存反馈 |
-| 右键菜单 | [`src/renderer/menu.html`](src/renderer/menu.html)、[`menu.js`](src/renderer/menu.js)、[`menu.css`](src/renderer/menu.css) | 透明小菜单的四个动作与失焦 / `Esc` 收起 |
-| 配置与元数据 | [`package.json`](package.json)、`%APPDATA%\murmur\config.json` | 应用入口、脚本、Electron 依赖与用户配置 |
+| 模块         | 文件                                                                                                                                               | 职责                                                                                                               |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 主进程       | [`src/main.js`](src/main.js)                                                                                                                       | 单实例与命令行参数解析、创建圆环 / 菜单 / 设置窗口、全局热键、歌单扫描与排序、配置读写、IPC 路由、锁屏自愈与看门狗 |
+| 圆环 preload | [`src/preload.js`](src/preload.js)                                                                                                                 | 通过 `contextBridge` 暴露白名单 IPC：只允许 `cmd` / `config` / `playlist` 入、`state` / 拖拽 / 菜单 / 诊断出       |
+| 设置 preload | [`src/preload-settings.js`](src/preload-settings.js)                                                                                               | 暴露 `get` / `save` / `close` 三个设置接口                                                                         |
+| 菜单 preload | [`src/preload-menu.js`](src/preload-menu.js)                                                                                                       | 暴露菜单动作与关闭接口                                                                                             |
+| 圆环界面     | [`src/renderer/index.html`](src/renderer/index.html)、[`dot.js`](src/renderer/dot.js)、[`dot.css`](src/renderer/dot.css)                           | 渲染 13px 空心圆，持有 `HTMLAudioElement`，处理播放 / 暂停 / 切歌 / 错误跳过 / 点击与拖动                          |
+| 设置界面     | [`src/renderer/settings.html`](src/renderer/settings.html)、[`settings.js`](src/renderer/settings.js)、[`settings.css`](src/renderer/settings.css) | 快捷键录制与风险拦截、音量滑块、恢复默认、保存反馈                                                                 |
+| 右键菜单     | [`src/renderer/menu.html`](src/renderer/menu.html)、[`menu.js`](src/renderer/menu.js)、[`menu.css`](src/renderer/menu.css)                         | 透明小菜单的四个动作与失焦 / `Esc` 收起                                                                            |
+| 配置与元数据 | [`package.json`](package.json)、`%APPDATA%\murmur\config.json`                                                                                     | 应用入口、脚本、Electron 依赖与用户配置                                                                            |
 
 ## 技术栈
 
-| 类别 | 技术 | 用途 |
-| --- | --- | --- |
-| 运行时 | Electron `^45.2.3`（Chromium + Node.js） | 跨进程桌面壳、透明无边框窗口、全局热键、系统电源事件 |
-| 界面 | HTML5 + CSS3 + 原生 JavaScript | 无框架、无打包器、无构建步骤；CSS 变量控制圆环外观 |
-| 样式 | 原生 CSS | 透明背景、白色细描边、极淡暗色投影、`-webkit-app-region` 拖动区 |
-| 音频 | `HTMLAudioElement` | 直接播放 `file://` 本地音频，可随时重建音频管道 |
-| 系统集成 | `globalShortcut`、`powerMonitor`、`screen` | 全局单键、解锁 / 唤醒自愈、多显示器工作区约束 |
-| 进程通信 | `contextBridge` + `ipcMain` / `ipcRenderer` | `nodeIntegration: false`、`contextIsolation: true`、`sandbox: true`、频道白名单 |
-| 持久化 | Node.js `fs` + 本地 JSON | 原子写入（`.tmp` 后改名）、损坏备份、深度合并默认值 |
-| 自检与调试 | `npm run selftest`、`MURMUR_SELFTEST`、`MURMUR_DEBUG` | 检查窗口属性、热键注册、设置校验并生成截图；调试日志 |
-| 打包 | 手动复制 Electron 运行时 + `Compress-Archive` | 免安装便携目录与 ZIP，不用 electron-builder、不联网 |
+| 类别       | 技术                                                  | 用途                                                                            |
+| ---------- | ----------------------------------------------------- | ------------------------------------------------------------------------------- |
+| 运行时     | Electron `^45.2.3`（Chromium + Node.js）              | 跨进程桌面壳、透明无边框窗口、全局热键、系统电源事件                            |
+| 界面       | HTML5 + CSS3 + 原生 JavaScript                        | 无框架、无打包器、无构建步骤；CSS 变量控制圆环外观                              |
+| 样式       | 原生 CSS                                              | 透明背景、白色细描边、极淡暗色投影、`-webkit-app-region` 拖动区                 |
+| 音频       | `HTMLAudioElement`                                    | 直接播放 `file://` 本地音频，可随时重建音频管道                                 |
+| 系统集成   | `globalShortcut`、`powerMonitor`、`screen`            | 全局单键、解锁 / 唤醒自愈、多显示器工作区约束                                   |
+| 进程通信   | `contextBridge` + `ipcMain` / `ipcRenderer`           | `nodeIntegration: false`、`contextIsolation: true`、`sandbox: true`、频道白名单 |
+| 持久化     | Node.js `fs` + 本地 JSON                              | 原子写入（`.tmp` 后改名）、损坏备份、深度合并默认值                             |
+| 自检与调试 | `npm run selftest`、`MURMUR_SELFTEST`、`MURMUR_DEBUG` | 检查窗口属性、热键注册、设置校验并生成截图；调试日志                            |
+| 打包       | 手动复制 Electron 运行时 + `Compress-Archive`         | 免安装便携目录与 ZIP，不用 electron-builder、不联网                             |
 
 ## 系统要求
 
@@ -261,40 +258,40 @@ npm run selftest
 
 圆环是常驻的透明浮窗，也是 murmur 在屏幕上唯一可见的界面。
 
-| 操作 / 状态 | 表现与行为 |
-| --- | --- |
-| 播放中 | 白色空心圆完全显现（`playingOpacity: 1`） |
-| 暂停 | 同一圈描边变成约 35% 不透明度（`pausedOpacity: 0.35`） |
-| 左键单击 | 播放 / 暂停；没有歌单时圆环闪一下提示 |
-| 按住拖动 | 移动圆环；松手后记住位置，并限制在当前显示器工作区内 |
-| 切换循环 / 无歌可播 / 连续失败 | 圆环短暂放大闪一下作为反馈，不常驻图标 |
-| 右键单击 | 弹出右键小菜单 |
-| 启动时 | 恢复上次歌单与位置，但不自动播放；按 `F7` 开始 |
+| 操作 / 状态                    | 表现与行为                                             |
+| ------------------------------ | ------------------------------------------------------ |
+| 播放中                         | 白色空心圆完全显现（`playingOpacity: 1`）              |
+| 暂停                           | 同一圈描边变成约 35% 不透明度（`pausedOpacity: 0.35`） |
+| 左键单击                       | 播放 / 暂停；没有歌单时圆环闪一下提示                  |
+| 按住拖动                       | 移动圆环；松手后记住位置，并限制在当前显示器工作区内   |
+| 切换循环 / 无歌可播 / 连续失败 | 圆环短暂放大闪一下作为反馈，不常驻图标                 |
+| 右键单击                       | 弹出右键小菜单                                         |
+| 启动时                         | 恢复上次歌单与位置，但不自动播放；按 `F7` 开始         |
 
 ### 右键菜单
 
 透明底小菜单（84×116）紧贴圆环左侧显示；左侧放不下时改到右侧，并被夹在屏幕工作区内。点击菜单外部、按 `Esc` 或再次右键圆环都会收起菜单。
 
-| 菜单项 | 行为 |
-| --- | --- |
-| 设置 | 打开透明设置窗口 |
-| 上一首 | 切换到上一首曲目 |
-| 下一首 | 切换到下一首曲目 |
-| 关闭 | 退出 murmur（唯一退出入口） |
+| 菜单项 | 行为                        |
+| ------ | --------------------------- |
+| 设置   | 打开透明设置窗口            |
+| 上一首 | 切换到上一首曲目            |
+| 下一首 | 切换到下一首曲目            |
+| 关闭   | 退出 murmur（唯一退出入口） |
 
 ### 设置窗口
 
 设置窗口是 300×200 的透明浮窗，平时不存在，只在**右键圆环 → 设置**时打开；它不出现在任务栏和 `Alt + Tab` 中。打开期间会临时释放全局热键，避免录制按键时被系统抢走；关闭后自动重新注册。
 
-| 选项 | 说明 |
-| --- | --- |
-| 播放 / 暂停 | 点击键位按钮后按下新组合键；`Esc` 取消录制 |
-| 重新置顶 | 默认 `F8`；同时是一键完整自愈入口 |
-| 循环 / 单曲 | 默认 `F9`；在顺序循环与单曲循环之间切换 |
-| 默认音量 | 0%–100% 滑块；保存后以 0–1 写入配置并立即作用于当前曲目 |
-| 恢复默认 | 把三个快捷键与默认音量恢复为 `F7 / F8 / F9` 和 35% |
-| 保存 | 先校验并试注册快捷键，成功则保存并自动关闭窗口；失败会在窗口内提示原因 |
-| ✕ / `Esc` | 不保存，直接关闭设置窗口 |
+| 选项        | 说明                                                                   |
+| ----------- | ---------------------------------------------------------------------- |
+| 播放 / 暂停 | 点击键位按钮后按下新组合键；`Esc` 取消录制                             |
+| 重新置顶    | 默认 `F8`；同时是一键完整自愈入口                                      |
+| 循环 / 单曲 | 默认 `F9`；在顺序循环与单曲循环之间切换                                |
+| 默认音量    | 0%–100% 滑块；保存后以 0–1 写入配置并立即作用于当前曲目                |
+| 恢复默认    | 把三个快捷键与默认音量恢复为 `F7 / F8 / F9` 和 35%                     |
+| 保存        | 先校验并试注册快捷键，成功则保存并自动关闭窗口；失败会在窗口内提示原因 |
+| ✕ / `Esc`   | 不保存，直接关闭设置窗口                                               |
 
 快捷键录制规则：
 
@@ -306,36 +303,36 @@ npm run selftest
 
 全局生效，不用切窗口、不用点鼠标。三个键都能在设置里单独改。
 
-| 默认键 | 作用 | 说明 |
-| --- | --- | --- |
-| `F7` | 播放 / 暂停 | 按一下立刻静音，再按继续——紧急时最快的老板键 |
-| `F8` | 重新置顶显示 | 按 `Win + D` 把圆环藏起来后用它叫回来；也兼职一键完整修复 |
-| `F9` | 单曲循环 ⇄ 顺序循环 | 切换时圆环闪一下作为反馈 |
+| 默认键 | 作用                | 说明                                                      |
+| ------ | ------------------- | --------------------------------------------------------- |
+| `F7`   | 播放 / 暂停         | 按一下立刻静音，再按继续——紧急时最快的老板键              |
+| `F8`   | 重新置顶显示        | 按 `Win + D` 把圆环藏起来后用它叫回来；也兼职一键完整修复 |
+| `F9`   | 单曲循环 ⇄ 顺序循环 | 切换时圆环闪一下作为反馈                                  |
 
 > 这三个键是**全局独占**的：按下去后当前程序收不到（例如 Word 的 `F7` 拼写检查会失效）。冲突就在设置里改掉。
 
 ### 播放与歌单
 
-| 项目 | 规则 |
-| --- | --- |
-| 支持格式 | `mp3` / `flac` / `m4a`（仅 AAC 编码）/ `aac` / `ogg` / `oga` / `opus` / `wav` / `webm` |
-| 扫描方式 | 递归扫描拖入的文件夹（最多 8 层，跳过以 `.` 开头的子目录），文件路径去重 |
-| 排序 | 按文件名自然排序，不读标签、不支持 `.m3u` 播放列表 |
-| 换歌单 | 再拖入新文件夹 / 文件会替换当前歌单并立刻播放；不支持追加或删除单曲 |
-| 坏文件 | 自动跳过；连续失败 3 首后停止并闪烁提示 |
+| 项目            | 规则                                                                                              |
+| --------------- | ------------------------------------------------------------------------------------------------- |
+| 支持格式        | `mp3` / `flac` / `m4a`（仅 AAC 编码）/ `aac` / `ogg` / `oga` / `opus` / `wav` / `webm`            |
+| 扫描方式        | 递归扫描拖入的文件夹（最多 8 层，跳过以 `.` 开头的子目录），文件路径去重                          |
+| 排序            | 按文件名自然排序，不读标签、不支持 `.m3u` 播放列表                                                |
+| 换歌单          | 再拖入新文件夹 / 文件会替换当前歌单并立刻播放；不支持追加或删除单曲                               |
+| 坏文件          | 自动跳过；连续失败 3 首后停止并闪烁提示                                                           |
 | 锁屏 / 息屏之后 | 自动重新置顶、重绘并重建音频管道；渲染进程异常时重建窗口；30 秒看门狗兜底；按 `F8` 可手动完整修复 |
 
 ## 数据存储与隐私
 
 ### 本地文件
 
-| 路径 | 内容 | 生命周期 |
-| --- | --- | --- |
-| `%APPDATA%\murmur\config.json` | 全部持久化配置：外观、音量、循环模式、圆环位置、歌单路径、热键 | 首次修改时创建；删除后按默认值重建 |
-| `%APPDATA%\murmur\config.json.tmp` | 原子写入用的临时文件 | 仅保存瞬间存在，写完立即改名替换正式文件 |
-| `%APPDATA%\murmur\config.json.broken-<时间戳>` | 配置解析失败时的备份 | 仅当原文件损坏时生成，可手动删除 |
-| `.selftest-data/` | 自检专用隔离配置目录 | 仅设置 `MURMUR_SELFTEST=1` 时生成（已 gitignore） |
-| `selftest-*.png` / `selftest-recover.txt` | 自检截图与恢复测试日志 | 仅自检时生成（已 gitignore） |
+| 路径                                           | 内容                                                           | 生命周期                                          |
+| ---------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------- |
+| `%APPDATA%\murmur\config.json`                 | 全部持久化配置：外观、音量、循环模式、圆环位置、歌单路径、热键 | 首次修改时创建；删除后按默认值重建                |
+| `%APPDATA%\murmur\config.json.tmp`             | 原子写入用的临时文件                                           | 仅保存瞬间存在，写完立即改名替换正式文件          |
+| `%APPDATA%\murmur\config.json.broken-<时间戳>` | 配置解析失败时的备份                                           | 仅当原文件损坏时生成，可手动删除                  |
+| `.selftest-data/`                              | 自检专用隔离配置目录                                           | 仅设置 `MURMUR_SELFTEST=1` 时生成（已 gitignore） |
+| `selftest-*.png` / `selftest-recover.txt`      | 自检截图与恢复测试日志                                         | 仅自检时生成（已 gitignore）                      |
 
 `%APPDATA%` 通常展开为 `C:\Users\<用户名>\AppData\Roaming\murmur`。程序不会写注册表，也不会在音乐目录里生成任何文件。
 
@@ -343,14 +340,14 @@ npm run selftest
 
 murmur **不使用数据库**：没有 SQLite、IndexedDB、`localStorage` 或 Cookie，也不创建媒体库缓存。渲染进程不落盘任何数据；主进程只维护一份 `config.json`，其等价的数据结构如下：
 
-| 逻辑结构 | 键 | 类型 | 说明 |
-| --- | --- | --- | --- |
-| 外观 | `dot` | object | 圆环尺寸、边距、颜色、描边、播放 / 暂停不透明度 |
-| 音量 | `volume` | number | 0–1 的默认音量 |
-| 循环模式 | `loopMode` | string | `list` 顺序循环 / `single` 单曲循环 |
-| 窗口位置 | `position` | object \| null | `{ x, y }`，拖动结束时保存 |
-| 歌单 | `playlist` | string[] | 上次歌单的绝对路径列表 |
-| 快捷键 | `hotkeys` | object | `toggle` / `topmost` / `loop` 三个 Electron accelerator 字符串 |
+| 逻辑结构 | 键         | 类型           | 说明                                                           |
+| -------- | ---------- | -------------- | -------------------------------------------------------------- |
+| 外观     | `dot`      | object         | 圆环尺寸、边距、颜色、描边、播放 / 暂停不透明度                |
+| 音量     | `volume`   | number         | 0–1 的默认音量                                                 |
+| 循环模式 | `loopMode` | string         | `list` 顺序循环 / `single` 单曲循环                            |
+| 窗口位置 | `position` | object \| null | `{ x, y }`，拖动结束时保存                                     |
+| 歌单     | `playlist` | string[]       | 上次歌单的绝对路径列表                                         |
+| 快捷键   | `hotkeys`  | object         | `toggle` / `topmost` / `loop` 三个 Electron accelerator 字符串 |
 
 播放状态（当前曲目索引、是否正在播放、曲名）只保存在主进程内存的 `lastState` 中，用于渲染进程崩溃后恢复，**不会写入磁盘**；退出后不记忆播放进度，下次启动需按 `F7` 才会出声。
 
@@ -396,13 +393,13 @@ if (Test-Path $zip) { Remove-Item $zip -Force }
 Compress-Archive -Path $dst -DestinationPath $zip -CompressionLevel Optimal
 ```
 
-| 产物 | 说明 |
-| --- | --- |
-| `dist\murmur\` | 免安装便携目录，可直接运行 |
-| `dist\murmur\murmur.exe` | 由 `electron.exe` 改名的主程序 |
-| `dist\murmur\resources\app\` | 应用源码（`src/`）与 `package.json` |
-| `dist\murmur-v0.1.0-win-x64.zip` | 发布压缩包，顶层目录为 `murmur\` |
-| `.selftest-data/`、`selftest-*.png` | 自检临时产物，不属于发布物 |
+| 产物                                | 说明                                |
+| ----------------------------------- | ----------------------------------- |
+| `dist\murmur\`                      | 免安装便携目录，可直接运行          |
+| `dist\murmur\murmur.exe`            | 由 `electron.exe` 改名的主程序      |
+| `dist\murmur\resources\app\`        | 应用源码（`src/`）与 `package.json` |
+| `dist\murmur-v0.1.0-win-x64.zip`    | 发布压缩包，顶层目录为 `murmur\`    |
+| `.selftest-data/`、`selftest-*.png` | 自检临时产物，不属于发布物          |
 
 **发布前清理与检查**
 
@@ -485,23 +482,23 @@ murmur/
 }
 ```
 
-| 字段 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `dot` | object | — | 圆环外观设置 |
-| `dot.size` | number | `13` | 空心圆外径（px） |
-| `dot.margin` | number | `7` | 圆环四周透明边距（px），也是可抓取区域；窗口边长 = `max(14, size + margin × 2)` |
-| `dot.color` | string | `"#ffffff"` | 描边颜色 |
-| `dot.ringWidth` | number | `1.5` | 描边粗细（px） |
-| `dot.playingOpacity` | number | `1` | 播放中不透明度（0–1） |
-| `dot.pausedOpacity` | number | `0.35` | 暂停时不透明度（0–1） |
-| `volume` | number | `0.35` | 默认音量（0–1）；设置窗口以 0%–100% 展示，保存后立即作用于当前曲目 |
-| `loopMode` | string | `"list"` | `list` 顺序循环；`single` 单曲循环；按 `F9` 时写回 |
-| `position` | object \| null | `null` | 上次圆环位置 `{ "x", "y" }`；若不在任何显示器工作区内则回退到默认位置 |
-| `playlist` | string[] | `[]` | 上次歌单的绝对路径列表；启动时过滤不存在的文件，只装载不自动播放 |
-| `hotkeys` | object | — | 三个全局快捷键 |
-| `hotkeys.toggle` | string | `"F7"` | 播放 / 暂停 |
-| `hotkeys.topmost` | string | `"F8"` | 重新置顶并触发自愈 |
-| `hotkeys.loop` | string | `"F9"` | 单曲循环 / 顺序循环切换 |
+| 字段                 | 类型           | 默认值      | 说明                                                                            |
+| -------------------- | -------------- | ----------- | ------------------------------------------------------------------------------- |
+| `dot`                | object         | —           | 圆环外观设置                                                                    |
+| `dot.size`           | number         | `13`        | 空心圆外径（px）                                                                |
+| `dot.margin`         | number         | `7`         | 圆环四周透明边距（px），也是可抓取区域；窗口边长 = `max(14, size + margin × 2)` |
+| `dot.color`          | string         | `"#ffffff"` | 描边颜色                                                                        |
+| `dot.ringWidth`      | number         | `1.5`       | 描边粗细（px）                                                                  |
+| `dot.playingOpacity` | number         | `1`         | 播放中不透明度（0–1）                                                           |
+| `dot.pausedOpacity`  | number         | `0.35`      | 暂停时不透明度（0–1）                                                           |
+| `volume`             | number         | `0.35`      | 默认音量（0–1）；设置窗口以 0%–100% 展示，保存后立即作用于当前曲目              |
+| `loopMode`           | string         | `"list"`    | `list` 顺序循环；`single` 单曲循环；按 `F9` 时写回                              |
+| `position`           | object \| null | `null`      | 上次圆环位置 `{ "x", "y" }`；若不在任何显示器工作区内则回退到默认位置           |
+| `playlist`           | string[]       | `[]`        | 上次歌单的绝对路径列表；启动时过滤不存在的文件，只装载不自动播放                |
+| `hotkeys`            | object         | —           | 三个全局快捷键                                                                  |
+| `hotkeys.toggle`     | string         | `"F7"`      | 播放 / 暂停                                                                     |
+| `hotkeys.topmost`    | string         | `"F8"`      | 重新置顶并触发自愈                                                              |
+| `hotkeys.loop`       | string         | `"F9"`      | 单曲循环 / 顺序循环切换                                                         |
 
 > `hotkeys` 的值是 Electron accelerator 字符串（例如 `Ctrl+Alt+P`、`F10`）。设置窗口会拦截单字母、数字、`Shift + 字母`、重复键和被占用的键；手改配置会绕过这些校验，请自行确认不会影响正常输入。
 
@@ -571,14 +568,14 @@ murmur 会自动处理：解锁 / 唤醒时重新置顶并重建音频管道；�
 
 ## 项目文档
 
-| 文档 | 内容 |
-| --- | --- |
-| [README.md](README.md) | 中文使用与开发文档（本文件） |
-| [README.en.md](README.en.md) | English documentation |
-| [LICENSE](LICENSE) | MIT 许可证 |
-| [package.json](package.json) | 版本、脚本与 Electron 依赖 |
+| 文档                                                      | 内容                                           |
+| --------------------------------------------------------- | ---------------------------------------------- |
+| [README.md](README.md)                                    | 中文使用与开发文档（本文件）                   |
+| [README.en.md](README.en.md)                              | English documentation                          |
+| [LICENSE](LICENSE)                                        | MIT 许可证                                     |
+| [package.json](package.json)                              | 版本、脚本与 Electron 依赖                     |
 | [Releases](https://github.com/McQueen979/murmur/releases) | 版本发布与便携版下载（暂未单独维护 CHANGELOG） |
-| [Issues](https://github.com/McQueen979/murmur/issues) | 问题反馈与功能建议 |
+| [Issues](https://github.com/McQueen979/murmur/issues)     | 问题反馈与功能建议                             |
 
 ## 贡献指南
 
@@ -606,7 +603,7 @@ murmur 会自动处理：解锁 / 唤醒时重新置顶并重建音频管道；�
 
 ## 许可证
 
-本项目采用 [MIT License](LICENSE) © 2026 McQueen979。你可以自由使用、修改和分发，请保留版权与许可声明。
+[MIT](LICENSE) © 2026 McQueen979
 
 ## 致谢
 
