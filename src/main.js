@@ -20,6 +20,8 @@ const AUDIO_EXT = new Set([
   '.mp3', '.flac', '.m4a', '.aac', '.ogg', '.oga', '.opus', '.wav', '.webm',
 ]);
 
+const APP_ICON = path.join(__dirname, '..', 'assets', 'murmur.ico');
+
 const DEFAULT_CONFIG = {
   // 圆点外观（白色空心圆）
   dot: {
@@ -255,6 +257,7 @@ function createWindow(overridePos) {
     focusable: false,       // 点击也不会抢走你当前窗口的焦点
     acceptFirstMouse: true,
     type: 'toolbar',        // Windows: WS_EX_TOOLWINDOW → 不进 Alt+Tab / 任务视图
+    icon: APP_ICON,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -501,6 +504,7 @@ function ensureMenuWin() {
     alwaysOnTop: true,
     show: false,
     type: 'toolbar',
+    icon: APP_ICON,
     webPreferences: {
       preload: path.join(__dirname, 'preload-menu.js'),
       contextIsolation: true,
@@ -606,6 +610,7 @@ function openSettings() {
     show: false,
     title: 'murmur',
     type: 'toolbar',
+    icon: APP_ICON,
     webPreferences: {
       preload: path.join(__dirname, 'preload-settings.js'),
       contextIsolation: true,

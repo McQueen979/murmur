@@ -155,7 +155,7 @@ npm start            # run in development
 npm run selftest     # self-test: print window properties, hotkey state, take screenshots
 ```
 
-Portable build (no electron-builder, no network): copy `node_modules\electron\dist\*` into `dist\murmur\`, put `src` and `package.json` into `dist\murmur\resources\app\`, delete `resources\default_app.asar`, and rename `electron.exe` to `murmur.exe`.
+Portable build (no electron-builder, no network): copy `node_modules\electron\dist\*` into `dist\murmur\`, put `src`, `assets`, and `package.json` into `dist\murmur\resources\app\`, delete `resources\default_app.asar`, rename `electron.exe` to `murmur.exe`, and run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\set-exe-icon.ps1 -ExePath dist\murmur\murmur.exe` to embed the app icon.
 
 ## Project layout
 
@@ -169,6 +169,11 @@ murmur/
 │     ├─ dot.js / dot.css
 │     ├─ settings.*      small transparent settings window
 │     └─ menu.*          custom transparent right-click menu
+├─ assets/
+│  ├─ murmur.ico         application icon (Windows, 16–256 px)
+│  └─ murmur.png         high-resolution icon (1024×1024)
+├─ scripts/
+│  └─ set-exe-icon.ps1   embeds the ICO into the Windows executable
 ├─ package.json
 ├─ LICENSE               MIT
 └─ README.md / README.en.md

@@ -373,13 +373,16 @@ $dst = "dist\murmur"
 if (Test-Path $dst) { Remove-Item $dst -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $dst | Out-Null
 
-# 2. 复制 Electron 运行时并改名主程序
+# 2. 复制 Electron 运行时、改名主程序并写入应用图标
 Copy-Item "node_modules\electron\dist\*" $dst -Recurse -Force
 Rename-Item (Join-Path $dst "electron.exe") "murmur.exe"
+powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\set-exe-icon.ps1" -ExePath (Join-Path $dst "murmur.exe")
 
-# 3. 放入应用源码，移除 Electron 默认入口
+# 3. 放入应用源码与图标资源，移除 Electron 默认入口
 New-Item -ItemType Directory -Force -Path (Join-Path $dst "resources\app\src") | Out-Null
 Copy-Item "src\*" (Join-Path $dst "resources\app\src") -Recurse -Force
+New-Item -ItemType Directory -Force -Path (Join-Path $dst "resources\app\assets") | Out-Null
+Copy-Item "assets\*" (Join-Path $dst "resources\app\assets") -Force
 Copy-Item "package.json" (Join-Path $dst "resources\app\package.json") -Force
 Remove-Item (Join-Path $dst "resources\default_app.asar") -Force -ErrorAction SilentlyContinue
 
@@ -397,7 +400,7 @@ Compress-Archive -Path $dst -DestinationPath $zip -CompressionLevel Optimal
 | ----------------------------------- | ----------------------------------- |
 | `dist\murmur\`                      | 免安装便携目录，可直接运行          |
 | `dist\murmur\murmur.exe`            | 由 `electron.exe` 改名的主程序      |
-| `dist\murmur\resources\app\`        | 应用源码（`src/`）与 `package.json` |
+| `dist\murmur\resources\app\`        | 应用源码（`src/`、`assets/`）与 `package.json` |
 | `dist\murmur-v0.1.0-win-x64.zip`    | 发布压缩包，顶层目录为 `murmur\`    |
 | `.selftest-data/`、`selftest-*.png` | 自检临时产物，不属于发布物          |
 
@@ -434,6 +437,11 @@ murmur/
 │     ├─ settings.html        设置窗口
 │     ├─ settings.js          热键录制、校验、音量与保存
 │     └─ settings.css         设置窗口样式
+├─ assets/
+│  ├─ murmur.ico              应用图标（Windows 多尺寸，16–256px）
+│  └─ murmur.png              高清图标（1024×1024）
+├─ scripts/
+│  └─ set-exe-icon.ps1        将 ICO 图标写入 Windows 可执行文件资源
 ├─ docs/
 │  └─ screenshots/
 │     ├─ hero.png             主界面大图
