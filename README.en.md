@@ -2,7 +2,7 @@
 
 # murmur
 
-**A tiny invisible music player for Windows** — listen at work without leaving a trace
+**Faint sounds drift in and linger** — A minimalist hidden music player for discreet listening, with no trace left behind.
 
 [![version](https://img.shields.io/badge/version-0.1.0-success)](https://github.com/McQueen979/murmur/releases)
 [![Electron](https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/)

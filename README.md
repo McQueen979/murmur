@@ -2,7 +2,7 @@
 
 # murmur · 连绵轻响
 
-**摸鱼听歌，不留痕迹** —— 极简隐形音乐播放器
+**幽响徐来，久久萦回** —— 极简隐形音乐播放器，摸鱼听歌，不留痕迹
 
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4?style=flat-square)](#)
 [![Version](https://img.shields.io/badge/version-0.1.0-success?style=flat-square)](https://github.com/McQueen979/murmur/releases)
