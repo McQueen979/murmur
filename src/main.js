@@ -7,6 +7,7 @@ const {
   ipcMain,
   screen,
   powerMonitor,
+  shell,
 } = require('electron');
 const fs = require('fs');
 const path = require('path');
@@ -21,6 +22,7 @@ const AUDIO_EXT = new Set([
 ]);
 
 const APP_ICON = path.join(__dirname, '..', 'assets', 'murmur.ico');
+const HOMEPAGE_URL = 'https://github.com/McQueen979/murmur';
 
 const DEFAULT_CONFIG = {
   // 圆点外观（白色空心圆）
@@ -590,7 +592,7 @@ function openSettings() {
   } catch { /* ignore */ }
 
   const width = 300;
-  const height = 200;
+  const height = 240;
   const pos = placeNearRing(width, height, false);
 
   settingsWin = new BrowserWindow({
@@ -827,6 +829,8 @@ ipcMain.handle('settings:save', (_event, payload) => {
   sendConfig();
   return { ok: true };
 });
+
+ipcMain.handle('settings:open-home', () => shell.openExternal(HOMEPAGE_URL));
 
 ipcMain.on('settings:close', () => {
   if (settingsWin && !settingsWin.isDestroyed()) settingsWin.close();

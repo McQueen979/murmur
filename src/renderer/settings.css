@@ -118,6 +118,39 @@ input[type="range"]::-webkit-slider-thumb {
   text-align: right;
 }
 
+.about {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  line-height: 1.6;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 3px rgba(0, 0, 0, 0.7);
+  -webkit-app-region: no-drag;
+}
+
+.about-title {
+  opacity: 0.85;
+}
+
+.about-link {
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.about-link-text {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.about-arrow {
+  margin-left: 3px;
+  font-size: 11px;
+}
+
+.about-link:hover {
+  opacity: 0.85;
+}
+
 .msg {
   flex: 1;
   margin: 8px 0 0;

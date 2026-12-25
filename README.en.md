@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/murmur-icon.svg" alt="murmur" width="88" height="88" />
+</p>
+
 <div align="center">
 
 # murmur
@@ -67,7 +71,7 @@ Grab `murmur-v0.1.0-win-x64.zip` from [Releases](https://github.com/McQueen979/m
 4. `F7` play/pause, `F8` bring the ring back (also a one-key repair), `F9` toggle single-track loop / list loop
 5. To quit: right-click the ring → "关闭" (Close). There is no tray and no taskbar button, so this is the only way out
 
-On the next launch murmur remembers the last playlist and ring position. It stays silent until you press `F7`.
+On the next launch murmur remembers the last playlist and ring position. It stays silent until you press `F7`, then starts from the first track of that playlist.
 
 ## Hotkeys
 
@@ -94,12 +98,13 @@ Global, no window focus needed, no mouse. All three can be rebound in Settings.
 
 ## Settings
 
-Settings live in their own small transparent window (300×200); the ring itself has no buttons at all. It does not exist until you open it via **right-click the ring → 设置** and it closes itself after saving.
+Settings live in their own small transparent window (300×240); the ring itself has no buttons at all. It does not exist until you open it via **right-click the ring → 设置** and it closes itself after saving.
 
 - Rebind the three hotkeys one by one: click a key button, then press the combination you want (`Esc` cancels)
   - Single letters, digits and `Shift + letter` are refused — they would swallow your normal typing
   - On save it registers each key once to check; if another program owns the key, it tells you
 - Default volume: drag the slider; takes effect on the currently playing track immediately after saving
+- About: shows **关于 murmur · 连绵轻响**; clicking the underlined **McQueen979/murmur ↗** project link opens the repository in your system browser
 - `恢复默认` (Restore defaults) → `F7 / F8 / F9`; `✕` in the top-right or `Esc` closes the window
 
 ## After locking / display sleep
@@ -200,3 +205,9 @@ Semantic versioning; downloads are on [Releases](https://github.com/McQueen979/m
 ## License
 
 [MIT](LICENSE) © 2026 McQueen979
+
+## Disclaimer
+
+This software is open-sourced by McQueen979 under the [MIT License](LICENSE). Official versions are available free of charge on the [GitHub repository](https://github.com/McQueen979/murmur). If you obtained it through an unofficial channel, please verify its source.
+
+This software is provided “as is”, without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and non-infringement. Any risk arising from the use of this software is borne by the user.

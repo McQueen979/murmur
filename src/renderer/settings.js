@@ -198,3 +198,8 @@ document.getElementById('save').addEventListener('click', async () => {
 document.getElementById('close').addEventListener('click', () => {
   window.murmurSettings.close();
 });
+
+document.getElementById('home-link').addEventListener('click', (event) => {
+  event.preventDefault();
+  window.murmurSettings.openHome();
+});
